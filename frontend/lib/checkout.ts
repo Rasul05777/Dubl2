@@ -10,6 +10,13 @@ export const checkoutSchema = z
     address: z.string().trim().max(500),
     comment: z.string().trim().max(1000),
     scheduled_at: z.string(),
+    personal_data_consent: z
+      .boolean()
+      .refine((value) => value, {
+        message:
+          "Для оформления заказа необходимо согласие на обработку персональных данных",
+      }),
+    marketing_consent: z.boolean(),
   })
   .refine((x) => x.method !== "delivery" || x.address.length >= 5, {
     path: ["address"],
@@ -75,6 +82,8 @@ export function buildOrder(
       ? `Адрес доставки: ${data.address}`
       : `Адрес самовывоза: ${settings.address || "уточнить у сотрудника"}`,
     `Имя: ${data.name}`,
+    "Согласие на обработку персональных данных для оформления заказа: да",
+    `Согласие на получение рекламных материалов: ${data.marketing_consent ? "да" : "нет"}`,
     `Время: ${data.scheduled_at || "как можно скорее"}`,
     `Комментарий: ${data.comment || "нет"}`,
     "",

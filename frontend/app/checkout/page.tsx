@@ -30,6 +30,8 @@ export default function Checkout() {
       address: "",
       comment: "",
       scheduled_at: "",
+      personal_data_consent: false,
+      marketing_consent: false,
     },
   });
   const method = watch("method");
@@ -123,6 +125,41 @@ export default function Checkout() {
                 Сумма заказа предварительная. Данные для заказа будут включены в
                 сообщение WhatsApp.
               </p>
+              <div className="checkout-consents">
+                <label className="consent-option">
+                  <input
+                    type="checkbox"
+                    {...register("personal_data_consent")}
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.personal_data_consent)}
+                    aria-describedby={
+                      errors.personal_data_consent
+                        ? "personal-data-consent-error"
+                        : undefined
+                    }
+                  />
+                  <span>
+                    Я согласен на обработку персональных данных для оформления и
+                    выполнения заказа <span aria-hidden="true">*</span>
+                  </span>
+                </label>
+                {errors.personal_data_consent && (
+                  <p
+                    id="personal-data-consent-error"
+                    className="error"
+                    role="alert"
+                  >
+                    {errors.personal_data_consent.message}
+                  </p>
+                )}
+                <label className="consent-option">
+                  <input type="checkbox" {...register("marketing_consent")} />
+                  <span>
+                    Я согласен на получение рекламных материалов{" "}
+                    <span className="muted">(необязательно)</span>
+                  </span>
+                </label>
+              </div>
               {error && (
                 <p role="alert" className="error">
                   {error}

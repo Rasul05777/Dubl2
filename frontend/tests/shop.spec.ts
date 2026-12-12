@@ -113,6 +113,31 @@ test("delivery and pickup forms validate without backend", async ({ page }) => {
   await page
     .getByRole("button", { name: "Оформить заказ", exact: true })
     .click();
+  const privacy = page.getByRole("checkbox", {
+    name: /Я согласен на обработку персональных данных/,
+  });
+  const ads = page.getByRole("checkbox", {
+    name: /Я согласен на получение рекламных материалов/,
+  });
+  await expect(privacy).not.toBeChecked();
+  await expect(ads).not.toBeChecked();
+  await expect(
+    page.getByText(
+      "Для оформления заказа необходимо согласие на обработку персональных данных",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await privacy.check();
+  await page
+    .getByRole("button", { name: "Оформить заказ", exact: true })
+    .click();
+  await expect(
+    page.getByText(
+      "Для оформления заказа необходимо согласие на обработку персональных данных",
+      { exact: true },
+    ),
+  ).toHaveCount(0);
+  await expect(ads).not.toBeChecked();
   if (!getSettings().whatsapp)
     await expect(
       page.getByRole("alert").filter({ hasText: "Номер WhatsApp" }),

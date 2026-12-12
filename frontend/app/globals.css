@@ -1017,3 +1017,33 @@ textarea {
 .hero {
   align-items: flex-start;
 }
+
+.checkout-consents {
+  margin: 20px 0 24px;
+}
+.checkout-consents label.consent-option {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.consent-option input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin-top: 2px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.consent-option input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.checkout-consents .error {
+  margin: -4px 0 18px 32px;
+  font-size: 13px;
+}

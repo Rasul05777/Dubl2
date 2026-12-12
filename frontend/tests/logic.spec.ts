@@ -8,6 +8,8 @@ const data: CheckoutForm = {
   address: "Пушкина 1",
   comment: "Без сахара & спасибо",
   scheduled_at: "",
+  personal_data_consent: true,
+  marketing_consent: false,
 };
 const settings = {
   ...getSettings(),
@@ -102,4 +104,30 @@ test("unpriced assortment cannot enter checkout as free items", () => {
   expect(() =>
     buildOrder(data, [{ product_id: unpriced.id, quantity: 1 }], settings),
   ).toThrow("Состав корзины изменился");
+});
+
+test("personal data consent is required; advertising is optional and explicit", () => {
+  const lines = [{ product_id: 1, quantity: 1 }];
+  expect(() =>
+    buildOrder({ ...data, personal_data_consent: false }, lines, settings),
+  ).toThrow("согласие на обработку");
+  const withoutAds = buildOrder(
+    { ...data, marketing_consent: false },
+    lines,
+    settings,
+  );
+  expect(withoutAds.message).toContain(
+    "Согласие на получение рекламных материалов: нет",
+  );
+  expect(withoutAds.message).toContain(
+    "Согласие на обработку персональных данных для оформления заказа: да",
+  );
+  const withAds = buildOrder(
+    { ...data, marketing_consent: true },
+    lines,
+    settings,
+  );
+  expect(withAds.message).toContain(
+    "Согласие на получение рекламных материалов: да",
+  );
 });

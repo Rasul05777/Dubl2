@@ -9,7 +9,6 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { CSSProperties } from "react";
 import { ShoppingBag, Plus, Minus, X, ArrowRight, Menu } from "lucide-react";
 import { Product, Settings, CartLine } from "../lib/models";
 import { money, cartTotal } from "../lib/format";
@@ -229,11 +228,6 @@ export function Header({
   return (
     <header
       className={onHero ? "site-header site-header--home" : "site-header"}
-      style={
-        {
-          "--header-image": `url("${settings.hero_image_url}")`,
-        } as CSSProperties
-      }
     >
       <Link className="brand" href="/">
         {settings?.logo_url ? (

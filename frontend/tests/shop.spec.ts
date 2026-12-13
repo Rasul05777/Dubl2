@@ -216,3 +216,17 @@ test("header follows reference with active navigation and transparent logo", asy
     page.locator("header").getByRole("link", { name: "Меню", exact: true }),
   ).toHaveAttribute("aria-current", "page");
 });
+
+test("quick order leads to the menu or opens the current cart", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Быстрый заказ" }).click();
+  await expect(page).toHaveURL(/\/menu\/$/);
+  await page
+    .getByRole("button", { name: "В корзину: Капучино", exact: true })
+    .click();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Быстрый заказ" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Капучино");
+});

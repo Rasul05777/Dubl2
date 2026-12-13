@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, Truck, Coffee } from "lucide-react";
-import { Header } from "../components/shop";
+import { ArrowRight, Clock, MapPin, Truck, Coffee, Heart } from "lucide-react";
+import { Header, QuickOrderButton } from "../components/shop";
 import { Catalog } from "../components/catalog";
 import { getProducts, getCategories } from "../lib/catalog";
 import { getSettings } from "../lib/settings";
@@ -11,14 +11,14 @@ export default function Home() {
     categories = getCategories();
   return (
     <>
-      <Header settings={s} />
-      <main>
+      <Header settings={s} onHero />
+      <main className="home-main">
         <section
-          className="hero"
+          className="hero home-hero"
           style={
             s.hero_image_url
               ? {
-                  backgroundImage: `linear-gradient(90deg,rgba(23,14,10,.94),rgba(23,14,10,.05)),url("${s.hero_image_url}")`,
+                  backgroundImage: `var(--hero-shade), url("${s.hero_image_url}")`,
                 }
               : {}
           }
@@ -40,11 +40,22 @@ export default function Home() {
             </h1>
             <p className="hero-description">
               Маленькая пауза. Большое удовольствие.
+              <br />
+              Ароматный кофе, свежая выпечка и десерты к любимому напитку.
             </p>
-            <Link className="button" href="/menu">
-              Смотреть меню <ArrowRight size={21} />
-            </Link>
-            <span className="hero-note">С любовью к каждому моменту</span>
+            <div className="hero-actions">
+              <Link className="button" href="/menu/">
+                Смотреть меню <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <QuickOrderButton />
+            </div>
+            <p className="hero-note">
+              <Heart size={17} fill="currentColor" aria-hidden="true" />
+              <span>
+                С любовью к каждому моменту ·{" "}
+                <span className="hero-hours">{s.working_hours}</span>
+              </span>
+            </p>
           </div>
           {!s.hero_image_url && (
             <div className="hero-art">

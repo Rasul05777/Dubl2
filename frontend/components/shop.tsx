@@ -190,7 +190,26 @@ export function Quantity({
     </div>
   );
 }
-export function Header({ settings = getSettings() }: { settings?: Settings }) {
+export function QuickOrderButton() {
+  const { items, open } = useCart();
+  return items.length ? (
+    <button type="button" className="button hero-quick-order" onClick={open}>
+      Быстрый заказ
+    </button>
+  ) : (
+    <Link className="button hero-quick-order" href="/menu/">
+      Быстрый заказ
+    </Link>
+  );
+}
+
+export function Header({
+  settings = getSettings(),
+  onHero = false,
+}: {
+  settings?: Settings;
+  onHero?: boolean;
+}) {
   const { items, open } = useCart(),
     [menu, setMenu] = useState(false);
   const pathname = usePathname();
@@ -209,7 +228,7 @@ export function Header({ settings = getSettings() }: { settings?: Settings }) {
         : pathname === "/" && section === target;
   return (
     <header
-      className="site-header"
+      className={onHero ? "site-header site-header--home" : "site-header"}
       style={
         {
           "--header-image": `url("${settings.hero_image_url}")`,
